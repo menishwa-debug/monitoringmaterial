@@ -1,0 +1,276 @@
+<?php
+require_once __DIR__ . '/../auth_helper.php';
+$__isAdmin = is_admin();
+$__userGudang = get_user_gudang();
+?>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Monitoring Material PT XYZ</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome untuk Ikon Modern -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Font Korporat Modern ala Pertamina / GMF Aero -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- File CSS Kustom -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: #f4f6f8;
+            overflow-x: clip;
+        }
+
+        .nav-link-item {
+            position: relative;
+            transition: color 0.2s ease, background-color 0.2s ease;
+        }
+
+        .nav-link-item::after {
+            content: '';
+            position: absolute;
+            left: 10px;
+            right: 10px;
+            bottom: 4px;
+            height: 4px;
+            background-color: #0d88a8;
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 0.22s ease;
+        }
+
+        .nav-link-item:hover::after,
+        .nav-link-item.is-active::after {
+            transform: scaleX(1);
+        }
+
+        .nav-link-item.is-active {
+            color: #0d88a8;
+            background-color: #e6f5f9;
+        }
+
+        @keyframes popoverFade {
+            from {
+                opacity: 0;
+                transform: translateY(-6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .popover-animate:not(.hidden) {
+            animation: popoverFade 0.2s ease forwards;
+        }
+    </style>
+</head>
+<body class="bg-[#f4f6f8] text-slate-700 min-h-screen flex flex-col">
+
+    <!-- Header & Navigasi Utama (Selalu Stay di Atas Saat Di-Scroll) -->
+    <header id="mainHeader" class="bg-white/95 backdrop-blur-sm border-b border-slate-200 shadow-sm fixed top-0 left-0 right-0 z-50 transition-shadow duration-200">
+        <!-- Garis aksen tipis di paling atas -->
+        <div class="h-1 w-full bg-[#0d88a8]"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-col lg:flex-row justify-between items-center gap-2.5 lg:gap-3">
+            
+            <!-- Judul Aplikasi (Tanpa Logo Petir) -->
+            <a href="index.php" class="flex items-center group shrink-0">
+                <div>
+                    <div class="flex items-center gap-2 whitespace-nowrap">
+                        <h1 class="text-sm xl:text-base font-extrabold tracking-tight text-slate-800 uppercase group-hover:text-[#0d88a8] transition">
+                            Monitoring Material
+                        </h1>
+                        <span class="hidden sm:inline-block bg-[#fef9c3] text-amber-900 border border-amber-200 text-[9px] font-bold px-1.5 py-0.5 rounded uppercase tracking-wider">
+                            PT XYZ
+                        </span>
+                    </div>
+                    <p class="text-[10px] text-slate-500 font-semibold tracking-wider uppercase whitespace-nowrap">
+                        Sistem Informasi Gudang Terintegrasi
+                    </p>
+                </div>
+            </a>
+
+            <!-- Menu Navigasi Utama (Satu Baris pada Desktop) -->
+            <nav id="mainNav" class="flex flex-wrap lg:flex-nowrap items-center justify-center gap-0.5 xl:gap-1 bg-[#f8fafc] p-1 rounded-lg border border-slate-200">
+                <a href="index.php" data-nav="index.php" class="nav-link-item px-2 xl:px-2.5 py-1.5 rounded-md text-[11px] xl:text-xs font-semibold text-slate-600 hover:text-[#0d88a8] hover:bg-[#e6f5f9]/70 flex items-center space-x-1.5 whitespace-nowrap">
+                    <i class="fa-solid fa-house text-[11px]"></i><span>Beranda</span>
+                </a>
+                <a href="gudang.php" data-nav="gudang.php" class="nav-link-item px-2 xl:px-2.5 py-1.5 rounded-md text-[11px] xl:text-xs font-semibold text-slate-600 hover:text-[#0d88a8] hover:bg-[#e6f5f9]/70 flex items-center space-x-1.5 whitespace-nowrap">
+                    <i class="fa-solid fa-warehouse text-[11px]"></i><span>Gudang</span>
+                </a>
+                <a href="master_data.php" data-nav="master_data.php" class="nav-link-item px-2 xl:px-2.5 py-1.5 rounded-md text-[11px] xl:text-xs font-semibold text-slate-600 hover:text-[#0d88a8] hover:bg-[#e6f5f9]/70 flex items-center space-x-1.5 whitespace-nowrap">
+                    <i class="fa-solid fa-database text-[11px]"></i><span>Master Data</span>
+                </a>
+                <a href="tambah_material.php" data-nav="tambah_material.php" class="nav-link-item px-2 xl:px-2.5 py-1.5 rounded-md text-[11px] xl:text-xs font-semibold text-slate-600 hover:text-[#0d88a8] hover:bg-[#e6f5f9]/70 flex items-center space-x-1.5 whitespace-nowrap">
+                    <i class="fa-solid fa-circle-plus text-[#0d88a8] text-[11px]"></i><span>Tambah Material</span>
+                </a>
+                <?php if ($__isAdmin): ?>
+                <a href="kelola_pengguna.php" data-nav="kelola_pengguna.php" class="nav-link-item px-2 xl:px-2.5 py-1.5 rounded-md text-[11px] xl:text-xs font-semibold text-slate-600 hover:text-[#0d88a8] hover:bg-[#e6f5f9]/70 flex items-center space-x-1.5 whitespace-nowrap">
+                    <i class="fa-solid fa-users-gear text-[#0d88a8] text-[11px]"></i><span>Kelola Pengguna</span>
+                </a>
+                <?php endif; ?>
+                
+                <!-- Menu Notifikasi + Titik Bulat Merah Berkedip & Popover Kecil -->
+                <div class="relative shrink-0" id="notifWrapper">
+                    <button type="button" onclick="toggleNotifPopover()" data-nav="notifikasi.php" class="nav-link-item px-2 xl:px-2.5 py-1.5 rounded-md text-[11px] xl:text-xs font-semibold text-slate-600 hover:text-[#0d88a8] hover:bg-[#e6f5f9]/70 flex items-center space-x-1.5 focus:outline-none cursor-pointer whitespace-nowrap">
+                        <div class="relative">
+                            <i class="fa-solid fa-bell text-[#0d88a8] text-xs"></i>
+                            <!-- Titik Bulat Merah Animasi (Pulse) -->
+                            <span id="notifRedDot" class="absolute -top-1 -right-1.5 flex h-2 w-2">
+                                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
+                                <span class="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
+                            </span>
+                        </div>
+                        <span>Notifikasi</span>
+                    </button>
+
+                    <!-- POP-UP KECIL (POPOVER) MENGGANTUNG DI BAWAH TOMBOL NOTIFIKASI -->
+                    <div id="notifPopover" class="popover-animate hidden absolute right-0 mt-2.5 w-80 bg-white text-slate-700 rounded-xl shadow-xl border border-slate-200 z-50 overflow-hidden">
+                        <div class="px-4 py-3 bg-[#f8fafc] border-b border-slate-200 flex justify-between items-center">
+                            <span class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                                <i class="fa-solid fa-bell text-[#0d88a8]"></i> Aktivitas Material Terbaru
+                            </span>
+                            <button type="button" onclick="closeNotifPopover()" class="text-slate-400 hover:text-slate-700 text-sm leading-none px-1 cursor-pointer">
+                                <i class="fa-solid fa-xmark"></i>
+                            </button>
+                        </div>
+
+                        <!-- Daftar Notifikasi -->
+                        <div id="notifPopoverList" class="p-3 max-h-60 overflow-y-auto flex flex-col gap-2 text-xs bg-white">
+                            <p class="text-slate-400 text-[11px] italic text-center py-2">Memuat pemberitahuan...</p>
+                        </div>
+
+                        <!-- Footer Popover -->
+                        <div class="px-4 py-2.5 bg-[#f4f6f8] border-t border-slate-200 flex justify-end items-center gap-2">
+                            <button type="button" onclick="closeNotifPopover()" class="px-3 py-1 rounded-md text-[11px] font-semibold text-slate-600 hover:bg-slate-200/70 transition cursor-pointer">
+                                Tutup
+                            </button>
+                            <a href="notifikasi.php" class="bg-[#0d88a8] hover:bg-[#0a718c] text-white px-3 py-1 rounded-md text-[11px] font-semibold transition">
+                                Lihat Semua
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <a href="profile.php" data-nav="profile.php" class="nav-link-item px-2 xl:px-2.5 py-1.5 rounded-md text-[11px] xl:text-xs font-semibold text-slate-600 hover:text-[#0d88a8] hover:bg-[#e6f5f9]/70 flex items-center space-x-1.5 whitespace-nowrap">
+                    <i class="fa-solid fa-user text-[#0d88a8] text-[11px]"></i><span>Profil</span>
+                </a>
+            </nav>
+
+            <!-- Badge Role/Wilayah & Tombol Keluar -->
+            <div class="flex items-center gap-2 shrink-0 whitespace-nowrap">
+                <?php if (!$__isAdmin): ?>
+                    <span class="hidden xl:inline-flex items-center gap-1.5 bg-[#e6f5f9] text-[#0d88a8] border border-cyan-200 font-bold px-2.5 py-1.5 rounded-lg text-[11px]" title="Akses dibatasi hanya untuk wilayah gudang Anda">
+                        <i class="fa-solid fa-warehouse text-[10px]"></i>
+                        <span>Gudang <?php echo htmlspecialchars($__userGudang); ?></span>
+                    </span>
+                <?php else: ?>
+                    <span class="hidden xl:inline-flex items-center gap-1.5 bg-slate-100 text-slate-700 border border-slate-200 font-bold px-2.5 py-1.5 rounded-lg text-[11px]">
+                        <i class="fa-solid fa-shield-halved text-[#0d88a8] text-[10px]"></i>
+                        <span>Admin</span>
+                    </span>
+                <?php endif; ?>
+                <a href="logout.php" onclick="return confirm('Apakah Anda yakin ingin keluar dari sistem?');" class="bg-[#fef9c3] hover:bg-[#fef08a] text-amber-950 border border-amber-300 font-bold px-3.5 py-2 rounded-lg text-xs transition flex items-center space-x-1.5 whitespace-nowrap">
+                    <i class="fa-solid fa-right-from-bracket"></i>
+                    <span>Keluar</span>
+                </a>
+            </div>
+
+        </div>
+    </header>
+
+    <!-- Spacer otomatis sesuai tinggi header agar konten tidak ketutup -->
+    <div id="headerSpacer"></div>
+
+    <!-- Script JavaScript untuk Spacer Header, Toggle, Active State & Fetch Data Notifikasi -->
+    <script>
+        function syncHeaderSpacer() {
+            const header = document.getElementById('mainHeader');
+            const spacer = document.getElementById('headerSpacer');
+            if (header && spacer) {
+                spacer.style.height = header.offsetHeight + 'px';
+            }
+        }
+
+        window.addEventListener('load', syncHeaderSpacer);
+        window.addEventListener('resize', syncHeaderSpacer);
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('mainHeader');
+            if (!header) return;
+            if (window.scrollY > 8) {
+                header.classList.add('shadow-md');
+            } else {
+                header.classList.remove('shadow-md');
+            }
+        }, { passive: true });
+
+        function toggleNotifPopover() {
+            const pop = document.getElementById('notifPopover');
+            pop.classList.toggle('hidden');
+        }
+
+        function closeNotifPopover() {
+            document.getElementById('notifPopover').classList.add('hidden');
+        }
+
+        // Tutup pop-up jika pengguna mengklik di luar area notifikasi
+        document.addEventListener('click', function(e) {
+            const wrapper = document.getElementById('notifWrapper');
+            const pop = document.getElementById('notifPopover');
+            if (wrapper && !wrapper.contains(e.target)) {
+                pop.classList.add('hidden');
+            }
+        });
+
+        // Tandai menu navigasi yang sedang aktif secara otomatis
+        document.addEventListener('DOMContentLoaded', function() {
+            syncHeaderSpacer();
+
+            const currentPage = window.location.pathname.split('/').pop() || 'index.php';
+            document.querySelectorAll('#mainNav [data-nav]').forEach(el => {
+                if (el.getAttribute('data-nav') === currentPage) {
+                    el.classList.add('is-active');
+                }
+            });
+
+            // Ambil data notifikasi secara asynchronous saat halaman dimuat
+            fetch('get_notif.php')
+                .then(res => res.json())
+                .then(res => {
+                    const listEl = document.getElementById('notifPopoverList');
+                    const redDot = document.getElementById('notifRedDot');
+
+                    if (res.unread > 0 || (res.data && res.data.length > 0)) {
+                        redDot.classList.remove('hidden');
+                    } else {
+                        redDot.classList.add('hidden');
+                    }
+
+                    if (res.data && res.data.length > 0) {
+                        listEl.innerHTML = res.data.map(item => `
+                            <div class="bg-[#f8fafc] hover:bg-[#f1f5f9] p-2.5 rounded-lg border border-slate-200 transition">
+                                <p class="text-[11px] font-medium text-slate-800 leading-snug">${item.pesan}</p>
+                                <span class="text-[9px] text-slate-400 mt-1 block"><i class="fa-regular fa-clock mr-0.5"></i> ${item.created_at}</span>
+                            </div>
+                        `).join('');
+                    } else {
+                        listEl.innerHTML = `<p class="text-slate-400 text-[11px] text-center py-3">Belum ada aktivitas material baru.</p>`;
+                    }
+
+                    // Otomatis tampilkan pop-up kecil jika baru login atau ada aktivitas baru
+                    if (res.show_auto && res.data && res.data.length > 0) {
+                        document.getElementById('notifPopover').classList.remove('hidden');
+                    }
+                })
+                .catch(err => console.error('Gagal memuat notifikasi:', err));
+        });
+    </script>
+
+    <!-- Konten Utama Halaman -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-6 py-8">

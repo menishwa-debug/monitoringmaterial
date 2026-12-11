@@ -1,0 +1,66 @@
+/* =================================================_
+   THEME KORPORAT PT XYZ: BIRU (#2991cc) & KUNING (#ffd52c)
+   ================================================= */
+
+:root {
+    --primary-blue: #2991cc;
+    --primary-yellow: #ffd52c;
+    --bg-main: #f0f4f8;
+    --text-dark: #1e293b;
+}
+
+body {
+    background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+    color: var(--text-dark);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    min-height: 100vh;
+}
+
+/* Banner / Header Utama */
+.custom-gradient-banner {
+    background: linear-gradient(135deg, #1d7bb3 0%, #2991cc 50%, #4ab2ee 100%) !important;
+    color: #ffffff;
+    box-shadow: 0 10px 25px -5px rgba(41, 145, 204, 0.3);
+}
+
+/* Tombol Utama */
+.custom-btn-primary {
+    background: linear-gradient(135deg, #ffd52c 0%, #ffc107 100%);
+    color: #1a365d;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(255, 213, 44, 0.4);
+}
+
+.custom-btn-primary:hover {
+    background: linear-gradient(135deg, #ffe066 0%, #ffd52c 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(255, 213, 44, 0.6);
+}
+
+/* Kartu / Kotak Statistik */
+.custom-card {
+    background: #ffffff;
+    border-radius: 1rem;
+    border-top: 4px solid #2991cc;
+    box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.custom-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 30px -5px rgba(41, 145, 204, 0.15);
+}
+
+/* Tabel Kustom */
+table.custom-table th {
+    background-color: #2991cc;
+    color: #ffffff;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.05em;
+}
+
+table.custom-table tr:hover {
+    background-color: #f8fafc;
+}

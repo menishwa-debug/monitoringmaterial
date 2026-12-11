@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" width="400" height="280">
+  <defs>
+    <linearGradient id="bg_circuitbreakersvg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#881337"/>
+      <stop offset="100%" stop-color="#e11d48"/>
+    </linearGradient>
+    <pattern id="grid_circuitbreakersvg" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="280" fill="url(#bg_circuitbreakersvg)"/>
+  <rect width="400" height="280" fill="url(#grid_circuitbreakersvg)"/>
+  <circle cx="340" cy="40" r="80" fill="rgba(255,255,255,0.06)"/>
+  <circle cx="50" cy="240" r="90" fill="rgba(0,0,0,0.08)"/>
+  
+            <rect x="148" y="68" width="104" height="122" rx="14" fill="rgba(255,255,255,0.14)" stroke="#ffffff" stroke-width="7"/>
+            <rect x="172" y="96" width="56" height="44" rx="8" fill="#0f172a" stroke="#ffffff" stroke-width="4"/>
+            <rect x="186" y="106" width="28" height="24" rx="4" fill="#fde047"/>
+            <path d="M168 164 h64" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="172" cy="82" r="4" fill="#ffffff"/>
+            <circle cx="200" cy="82" r="4" fill="#ffffff"/>
+            <circle cx="228" cy="82" r="4" fill="#ffffff"/>
+        
+  <rect x="64" y="216" width="272" height="34" rx="17" fill="rgba(15,23,42,0.42)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+  <text x="200" y="238" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" letter-spacing="1.4" fill="#ffffff">CIRCUIT BREAKER</text>
+</svg>

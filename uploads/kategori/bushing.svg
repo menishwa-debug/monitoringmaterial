@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" width="400" height="280">
+  <defs>
+    <linearGradient id="bg_bushingsvg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#7c2d12"/>
+      <stop offset="100%" stop-color="#c2410c"/>
+    </linearGradient>
+    <pattern id="grid_bushingsvg" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="280" fill="url(#bg_bushingsvg)"/>
+  <rect width="400" height="280" fill="url(#grid_bushingsvg)"/>
+  <circle cx="340" cy="40" r="80" fill="rgba(255,255,255,0.06)"/>
+  <circle cx="50" cy="240" r="90" fill="rgba(0,0,0,0.08)"/>
+  
+            <line x1="200" y1="62" x2="200" y2="196" stroke="#fde047" stroke-width="8" stroke-linecap="round"/>
+            <polygon points="182,84 218,84 234,158 166,158" fill="rgba(255,255,255,0.22)" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/>
+            <line x1="176" y1="106" x2="224" y2="106" stroke="#ffffff" stroke-width="5"/>
+            <line x1="171" y1="130" x2="229" y2="130" stroke="#ffffff" stroke-width="5"/>
+            <rect x="156" y="158" width="88" height="18" rx="5" fill="#ffffff"/>
+        
+  <rect x="64" y="216" width="272" height="34" rx="17" fill="rgba(15,23,42,0.42)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+  <text x="200" y="238" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" letter-spacing="1.4" fill="#ffffff">BUSHING</text>
+</svg>

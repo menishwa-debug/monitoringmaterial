@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" width="400" height="280">
+  <defs>
+    <linearGradient id="bg_clampsvg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a5f78"/>
+      <stop offset="100%" stop-color="#0d88a8"/>
+    </linearGradient>
+    <pattern id="grid_clampsvg" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="280" fill="url(#bg_clampsvg)"/>
+  <rect width="400" height="280" fill="url(#grid_clampsvg)"/>
+  <circle cx="340" cy="40" r="80" fill="rgba(255,255,255,0.06)"/>
+  <circle cx="50" cy="240" r="90" fill="rgba(0,0,0,0.08)"/>
+  
+            <path d="M150 95 h100 v24 h-24 v52 h-52 v-52 h-24 z" fill="none" stroke="#ffffff" stroke-width="10" stroke-linejoin="round"/>
+            <rect x="172" y="80" width="56" height="22" rx="6" fill="#ffd52c"/>
+            <circle cx="200" cy="145" r="14" fill="none" stroke="#ffd52c" stroke-width="8"/>
+            <line x1="138" y1="145" x2="262" y2="145" stroke="rgba(255,255,255,0.45)" stroke-width="6" stroke-linecap="round"/>
+        
+  <rect x="64" y="216" width="272" height="34" rx="17" fill="rgba(15,23,42,0.42)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+  <text x="200" y="238" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" letter-spacing="1.4" fill="#ffffff">CLAMP</text>
+</svg>

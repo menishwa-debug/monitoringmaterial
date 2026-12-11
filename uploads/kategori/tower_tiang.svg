@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" width="400" height="280">
+  <defs>
+    <linearGradient id="bg_towertiangsvg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0c4a6e"/>
+      <stop offset="100%" stop-color="#0369a1"/>
+    </linearGradient>
+    <pattern id="grid_towertiangsvg" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="280" fill="url(#bg_towertiangsvg)"/>
+  <rect width="400" height="280" fill="url(#grid_towertiangsvg)"/>
+  <circle cx="340" cy="40" r="80" fill="rgba(255,255,255,0.06)"/>
+  <circle cx="50" cy="240" r="90" fill="rgba(0,0,0,0.08)"/>
+  
+            <path d="M200 66 L160 190 M200 66 L240 190" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>
+            <line x1="152" y1="100" x2="248" y2="100" stroke="#ffd52c" stroke-width="7" stroke-linecap="round"/>
+            <line x1="144" y1="130" x2="256" y2="130" stroke="#ffd52c" stroke-width="7" stroke-linecap="round"/>
+            <line x1="170" y1="156" x2="230" y2="156" stroke="#ffffff" stroke-width="5"/>
+            <line x1="162" y1="186" x2="238" y2="186" stroke="#ffffff" stroke-width="6"/>
+        
+  <rect x="64" y="216" width="272" height="34" rx="17" fill="rgba(15,23,42,0.42)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+  <text x="200" y="238" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" letter-spacing="1.4" fill="#ffffff">TOWER &amp; TIANG</text>
+</svg>

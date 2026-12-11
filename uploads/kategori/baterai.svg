@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 280" width="400" height="280">
+  <defs>
+    <linearGradient id="bg_bateraisvg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#065f46"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <pattern id="grid_bateraisvg" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="400" height="280" fill="url(#bg_bateraisvg)"/>
+  <rect width="400" height="280" fill="url(#grid_bateraisvg)"/>
+  <circle cx="340" cy="40" r="80" fill="rgba(255,255,255,0.06)"/>
+  <circle cx="50" cy="240" r="90" fill="rgba(0,0,0,0.08)"/>
+  
+            <rect x="160" y="70" width="22" height="16" rx="4" fill="#fde047"/>
+            <rect x="218" y="70" width="22" height="16" rx="4" fill="#fde047"/>
+            <rect x="138" y="86" width="124" height="96" rx="14" fill="rgba(255,255,255,0.14)" stroke="#ffffff" stroke-width="7"/>
+            <path d="M206 108 l-20 28 h18 l-8 26 l24-32 h-18 z" fill="#fde047"/>
+            <path d="M158 112 h16 M166 104 v16 M226 112 h16" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+        
+  <rect x="64" y="216" width="272" height="34" rx="17" fill="rgba(15,23,42,0.42)" stroke="rgba(255,255,255,0.22)" stroke-width="1.5"/>
+  <text x="200" y="238" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" letter-spacing="1.4" fill="#ffffff">BATERAI</text>
+</svg>
